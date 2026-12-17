@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "RelLehmerArbDim",
+  "definition_names": [],
+  "theorem_names": [
+    "RelLehmerArbDim.sec93_main_deduction",
+    "RelLehmerArbDim.eq2_from_eq1",
+    "RelLehmerArbDim.sec31_products",
+    "RelLehmerArbDim.lem62_key_step",
+    "RelLehmerArbDim.lem62_extension",
+    "RelLehmerArbDim.sec21_rank_from_eq4",
+    "RelLehmerArbDim.eq5_omitted_count",
+    "RelLehmerArbDim.eq8_translate",
+    "RelLehmerArbDim.sec42_consecutive_repeat",
+    "RelLehmerArbDim.sec44_exponent_gap",
+    "RelLehmerArbDim.lem72_small_orbit",
+    "RelLehmerArbDim.lem72_depth_growth",
+    "RelLehmerArbDim.sec81_drops",
+    "RelLehmerArbDim.sec81_constant_interval",
+    "RelLehmerArbDim.sec91_separate",
+    "RelLehmerArbDim.sec91_union",
+    "RelLehmerArbDim.sec92_caseA_rank_ratio",
+    "RelLehmerArbDim.sec92_caseA_height",
+    "RelLehmerArbDim.sec92_caseB_rank_ratio",
+    "RelLehmerArbDim.sec92_caseB_height"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
