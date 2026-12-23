@@ -1,31 +1,26 @@
 # Supersingular Places Give David's Relative Lehmer Bound in Every Dimension, Up to Epsilon
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
-
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Supersingular Places Give David's Relative Lehmer Bound in Every Dimension, Up to Epsilon*.
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/MSZET.PHNZN  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25568702  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25322674  
+**Hexagon:** https://hexagonmath.org/2612.04114  
 
 ## Summary
 
-Let `A` be an abelian variety over a number field `K` with infinitely many places of good supersingular reduction, and put `F = K^ab(A_tors)`. We prove the relative Lehmer bound of David up to `ε`, in every dimension and without a complex multiplication or large image hypothesis. For a point `P` on a power of `A` of dimension `g`, lying in no proper algebraic subgroup, its Néron–Tate height is at least `c [F(P) : F]^(−1/g−ε)`. In particular this applies to all powers of every elliptic curve over the rationals. For `n` points on such a curve independent over its geometric endomorphisms, the product of their heights is at least `c D^(−1−ε)`, with `D` their joint degree over `F`.
-
-More generally, let `V` be a proper irreducible subvariety of a power of `A` contained in no proper torsion coset. Its essential minimum is at least `c ω^(−1−ε)`, where `ω` is the least degree raised to the reciprocal codimension among proper equidimensional subvarieties defined over `F` containing `V`. The constants depend only on the fixed ambient data and `ε`. Thus the torsion subgroup is a Dobrowolski group in the sense of Checcoli and Dill, giving the torsion case of Rémond's conjecture up to `ε` for these varieties; we do not obtain the endpoint.
-
-The proof compares ranks of evaluation matrices under multiplication lifting Frobenius. Products of lifted equations control the rank to high precision. Growth of degrees then excludes positive-dimensional obstructions apart from translates, which we treat by descent to quotients. For isolated points we use affine inertia orbits in the full torsion tower and simultaneous interpolation on local parametrizations of ramified conjugates across Frobenius levels.
+Let A be an abelian variety over a number field K with infinitely many places of good supersingular reduction. Put F = K^ab(A_tors). We prove the relative Lehmer bound of David up to ε, in every dimension and without a complex multiplication or large image hypothesis. For a point P on a power of A of dimension g, lying in no proper algebraic subgroup, its Néron–Tate height is at least c [F(P) : F]^(−1/g−ε). In particular this applies to all powers of every elliptic curve over the rationals. For n points on such a curve independent over its geometric endomorphisms, the product of their heights is at least c D^(−1−ε), with D their joint degree over F. More generally let V be a proper irreducible subvariety of a power of A contained in no proper torsion coset. Its essential minimum is at least c ω^(−1−ε), where ω is the least degree raised to the reciprocal codimension among proper equidimensional subvarieties defined over F containing V. The constants depend only on the fixed ambient data and ε. Thus the torsion subgroup is a Dobrowolski group in the sense of Checcoli and Dill, giving the torsion case of Rémond's conjecture up to ε for these varieties. We do not obtain the endpoint. The proof compares ranks of evaluation matrices under multiplication lifting Frobenius. Products of lifted equations control the rank to high precision. Growth of degrees then excludes positive-dimensional obstructions apart from translates, which we treat by descent to quotients. For isolated points we use affine inertia orbits in the full torsion tower and simultaneous interpolation on local parametrizations of ramified conjugates across Frobenius levels.
 
 ## Repository Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/relative_lehmer_arbitrary_dimension_torsion_fields_v1.pdf` | Frozen `v1` manuscript PDF (21 pages) |
-| `paper/relative_lehmer_arbitrary_dimension_torsion_fields.tex` | Public LaTeX source for `v1` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`RelLehmerArbDim`, `17` self-contained `PROVED` + `3` explicit-hypothesis deductions = `20` mapped declarations across `13` `.lean` files, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+- `paper/relative_lehmer_arbitrary_dimension_torsion_fields_v2.pdf` — Frozen `v2` manuscript PDF (21 pages).
+- `paper/relative_lehmer_arbitrary_dimension_torsion_fields_v2.tex` — Public LaTeX source for `v2`.
+- `lean/`, `comparator/` — Pure-Mathlib Lean 4 companion and `lake comparator` challenge harness (pinned at tag [`v1`](https://github.com/david44hello/paper_relative-lehmer-arbitrary-dimension-torsion-fields/tree/v1/lean), Apache License 2.0).
+- Earlier release: tag [`v1`](https://github.com/david44hello/paper_relative-lehmer-arbitrary-dimension-torsion-fields/tree/v1).
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`17` self-contained `PROVED` + `3` explicit-hypothesis deductions = `20` mapped declarations, `0` custom axioms; abelian varieties, Néron–Tate heights, and the full Theorem of Section 1.1 kept in paper):** Selected steps of the proof are verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) and checked with `lake comparator` using `nanoda 0.4.32`. For abstract numerical data, the deduction of the essential-minimum bound (1) in Section 9.3 from the interpolation lemma and the exclusion of small points, the deduction of the point bound (2) from (1), and the deduction of the product bound (3) from (2) are proved under explicit hypotheses. A full continuous cocycle extension theorem (Lemma 6.2) is proved under its group and module hypotheses, together with selected counting, interpolation, and asymptotic steps across Sections 2, 3, 4, 7, 8, and 9. Abelian varieties, Néron–Tate heights, Hilbert functions, and the ramification theory of the torsion tower remain outside the formalization. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_relative-lehmer-arbitrary-dimension-torsion-fields/tree/v1/lean (checked with `lake comparator` using `nanoda` 0.4.32). 15 of 20 checked statements are proved unconditionally (the continuous cocycle extension theorem and key step of Lemma 6.2, omitted-exponent counting in Section 2.2, consecutive-repeat and exponent-gap steps in Sections 4.2 and 4.4, small-orbit and depth-growth steps of Lemma 7.2, drop-count and constant-interval bounds in Section 8.1, projective separation and union-rank lemmas in Section 9.1, and the four Case A and Case B rank-ratio and height asymptotics in Section 9.2), and 5 (the main essential-minimum deduction of display 1 in Section 9.3, the point-bound deduction of display 2 in Section 1.1, the product-bound deduction of display 3 in Section 3.1, the rank consequence in Section 2.1, and the translate bound of display 8 in Section 3.3) are proved from unformalized geometric and arithmetic conclusions established in Sections 1.1, 2.1, 3.3, 4.2, and 9.2 of this paper including the point-reduction and degree bound of Section 4.2, the exclusion of small points in Section 9.2, display 1, the division-point bound of display 2, determinant inequality 4, and the preceding height comparison from displays 3 and 7, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). the full theorems of Section 1.1, abelian varieties, Néron–Tate heights, Hilbert functions, upper-numbered ramification, and the geometric arguments of Sections 2–9 are not formalized as stated.
 
 ## How to Verify
 
